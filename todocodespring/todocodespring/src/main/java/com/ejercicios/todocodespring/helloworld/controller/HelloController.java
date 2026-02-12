@@ -12,8 +12,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
+
 import com.ejercicios.todocodespring.helloworld.HelloWorldApp;
 import com.ejercicios.todocodespring.helloworld.clases.Cliente;
+import com.ejercicios.todocodespring.helloworld.clases.Paciente;
 import com.ejercicios.todocodespring.helloworld.clases.Platos;
 
 @RestController
@@ -94,8 +96,28 @@ public class HelloController {
 	public Platos devuelvePlatoMenu(@RequestParam int idPlatoMenu){
 		Platos menu = new Platos();
 		return menu.devuelvePlato(idPlatoMenu); 
-
-		
+	
+	
+		}
+	
+	//EJERCICIO PACIENTES
+	//Los pacientes se generan aleatoriamente al llamar al endpoint pacientes
+	//menores no funciona hasta que no se llama a pacientes
+	//siempre que se vuelve a llmar a mayores la lista se resetea
+	
+	private List<Paciente> totalPacientes;
+	
+	@GetMapping("/pacientes")
+	public List<Paciente> devuelvePacientes() {
+		this.totalPacientes=Paciente.crearListaPacientes();
+		return totalPacientes;
+	}
+	
+	@GetMapping("pacientes/menores")
+	public List<Paciente> devuelvePacientesMenores() {
+		return Paciente.pacientesMenores(this.totalPacientes);
+		 
+	}
 		
 	}
-}
+
