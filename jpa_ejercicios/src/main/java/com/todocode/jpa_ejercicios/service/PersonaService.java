@@ -11,7 +11,7 @@ import com.todocode.jpa_ejercicios.repository.IPersonaRepository;
 public class PersonaService implements IPersonaService{
 	@Autowired
 	private IPersonaRepository persoRepo;
-
+	
 	@Override
 	public List<Persona> getPersonas() {
 		List<Persona> listaPersonas = persoRepo.findAll();
