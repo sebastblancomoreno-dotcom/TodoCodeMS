@@ -57,7 +57,7 @@ public class MascotaController {
 	public ResponseEntity<?> borrar(@RequestParam Integer idMascota){
 		return servMascota.borrar(idMascota);
 	}
-	@GetMapping("/caniche")
+	@GetMapping("/raza")
 	public ResponseEntity<?> traerRaza(@RequestParam String raza, @RequestParam String especie){
 		List<Mascota> mascotas = servMascota.traerRaza(raza, especie);
 		if(mascotas.isEmpty()){

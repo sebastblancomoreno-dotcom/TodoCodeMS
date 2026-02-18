@@ -5,6 +5,7 @@ import java.util.Optional;
 
 import org.springframework.http.ResponseEntity;
 
+import com.ejerciciojpa2.clinicaveterinaria.dto.MascotaDuenioDTO;
 import com.ejerciciojpa2.clinicaveterinaria.modelo.Mascota;
 
 public interface IMascotaService {
@@ -14,7 +15,5 @@ public interface IMascotaService {
 	public ResponseEntity<?> actualizarMascota(Integer idMascota, String nombre,String especie, String raza,String color,Integer idDuenio);
 	public ResponseEntity<?>  borrar(Integer id);
 	public List<Mascota> traerRaza(String raza,String especie);
-//	public Optional<Duenio> buscarPorDni(String Dni);
-//	public Duenio actualizar(Integer id,String nombre,String apellido,Integer telefono,String dniNuevo);
-//	public String borrar(Integer idDuenio);
+
 }
